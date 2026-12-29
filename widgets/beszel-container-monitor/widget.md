@@ -4,12 +4,6 @@ A Dynacat widget that shows your Docker containers' **resource usage**, **uptime
 
 ![Beszel Containers Widget Preview](images/preview.png)
 
-## Requirements
-
-- A running Dynacat dashboard
-- A running Beszel instance that your Dynacat host can reach
-- A Beszel API key (created in step 1)
-
 ## Setup
 
 ### 1. Create a Beszel API key
