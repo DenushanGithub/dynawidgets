@@ -33,8 +33,9 @@
       {{ $memoryIsHigh := ge $memoryMB 1024.0 }}
       {{ $networkIsMB  := ge $networkBps 1048576.0 }}
       {{ $networkIsKB  := ge $networkBps 1024.0 }}
+      {{ $isStarting   := eq $healthState 1 }}
       {{ $isHealthy    := eq $healthState 2 }}
-      {{ $isUnhealthy  := eq $healthState 1 }}
+      {{ $isUnhealthy  := eq $healthState 3 }}
 
       <tr style="border-bottom: 1px solid color-mix(in srgb, currentColor 4%, transparent); {{ if $isEven }}background: color-mix(in srgb, currentColor 3%, transparent);{{ end }}">
         <td style="white-space: nowrap; padding: 6px; text-align: left; padding-left: 0; color: var(--color-text-base); font-weight: 600; max-width: 140px; overflow: hidden; text-overflow: ellipsis;">{{ .String "name" }}</td>
@@ -53,6 +54,7 @@
         <td style="white-space: nowrap; padding: 6px; text-align: center;">
           {{- if $isHealthy }}<span style="color: var(--color-positive);" title="Healthy">●</span>
           {{- else if $isUnhealthy }}<span style="color: var(--color-negative);" title="Unhealthy">●</span>
+          {{- else if $isStarting }}<span style="color: var(--color-primary);" title="Starting">●</span>
           {{- else }}<span class="color-subdue" title="No healthcheck">—</span>{{ end }}
         </td>
         <td title="{{ $image }}" style="white-space: nowrap; padding: 6px; text-align: left; color: var(--color-text-subdue); max-width: 130px; overflow: hidden; text-overflow: ellipsis;">
